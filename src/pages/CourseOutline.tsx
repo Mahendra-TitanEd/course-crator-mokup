@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BottomNavigation } from "@/components/BottomNavigation";
 import { useNavigate } from "react-router-dom";
-import { GripVertical, Plus, Trash2, Edit2, RefreshCw, Download } from "lucide-react";
+import { GripVertical, Plus, Trash2, Edit2, RefreshCw } from "lucide-react";
 
 interface OutlineItem {
   id: string;
@@ -96,16 +96,10 @@ export default function CourseOutline() {
           <h1 className="text-3xl font-bold mb-2">Course Outline Editor</h1>
           <p className="text-muted-foreground">Customize your course structure</p>
         </div>
-        <div className="flex gap-2">
-          <Button variant="outline" className="gap-2">
-            <RefreshCw className="h-4 w-4" />
-            Regenerate
-          </Button>
-          <Button className="gap-2">
-            <Download className="h-4 w-4" />
-            Export Course
-          </Button>
-        </div>
+        <Button variant="outline" className="gap-2">
+          <RefreshCw className="h-4 w-4" />
+          Regenerate
+        </Button>
       </div>
 
       <Card className="mb-6">
