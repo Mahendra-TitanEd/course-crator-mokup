@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BottomNavigation } from "@/components/BottomNavigation";
 import { useNavigate } from "react-router-dom";
-import { GripVertical, Plus, Trash2, Edit2, RefreshCw } from "lucide-react";
+import { GripVertical, Plus, Trash2, Edit2, RefreshCw, Loader2 } from "lucide-react";
 
 interface OutlineItem {
   id: string;
@@ -26,9 +26,14 @@ export default function CourseOutline() {
     { id: "7", type: "unit", title: "Basic Principles", parentId: "6" },
   ]);
 
-  const generateOutline = () => {
-    setIsGenerated(true);
-  };
+  useEffect(() => {
+    // Auto-generate after 3 seconds
+    const timer = setTimeout(() => {
+      setIsGenerated(true);
+    }, 3000);
+    
+    return () => clearTimeout(timer);
+  }, []);
 
   const addItem = (type: OutlineItem["type"]) => {
     const newItem: OutlineItem = {
@@ -54,29 +59,26 @@ export default function CourseOutline() {
   if (!isGenerated) {
     return (
       <div className="max-w-4xl mx-auto pb-24 animate-fade-in">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Generate Course Outline</h1>
-          <p className="text-muted-foreground">AI will create a structured outline for your course</p>
+        <div className="mb-8 text-center">
+          <h1 className="text-3xl font-bold mb-2">Generating Course Outline</h1>
+          <p className="text-muted-foreground">AI is creating a structured outline for your course</p>
         </div>
 
         <Card>
           <CardContent className="py-16">
-            <div className="text-center space-y-4">
-              <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
-                <RefreshCw className="h-10 w-10 text-white" />
+            <div className="text-center space-y-6">
+              <div className="w-24 h-24 mx-auto rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center animate-pulse">
+                <Loader2 className="h-12 w-12 text-white animate-spin" />
               </div>
-              <h3 className="text-2xl font-bold">Ready to Generate</h3>
-              <p className="text-muted-foreground max-w-md mx-auto">
-                Click the button below to let AI create a comprehensive course outline based on your inputs
+              <h3 className="text-2xl font-bold animate-fade-in">Analyzing Your Course Data</h3>
+              <p className="text-muted-foreground max-w-md mx-auto animate-fade-in">
+                Please wait while AI processes your inputs and creates a comprehensive course structure
               </p>
-              <Button
-                size="lg"
-                onClick={generateOutline}
-                className="gap-2 mt-6"
-              >
-                <RefreshCw className="h-5 w-5" />
-                Generate Outline
-              </Button>
+              <div className="flex justify-center gap-2 mt-8">
+                <div className="w-2 h-2 rounded-full bg-primary animate-bounce" style={{ animationDelay: "0ms" }}></div>
+                <div className="w-2 h-2 rounded-full bg-primary animate-bounce" style={{ animationDelay: "150ms" }}></div>
+                <div className="w-2 h-2 rounded-full bg-primary animate-bounce" style={{ animationDelay: "300ms" }}></div>
+              </div>
             </div>
           </CardContent>
         </Card>
