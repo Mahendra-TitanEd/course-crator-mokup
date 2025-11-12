@@ -64,9 +64,9 @@ export default function TemplateSelection() {
               <div className="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center animate-pulse">
                 <Coins className="h-10 w-10 text-white" />
               </div>
-              <h3 className="text-2xl font-bold">Generating Your Course</h3>
+              <h3 className="text-2xl font-bold">Preparing Your Course</h3>
               <p className="text-muted-foreground">
-                Please wait while AI creates your personalized course content...
+                Please wait while we prepare your personalized course content...
               </p>
               <div className="w-48 h-2 bg-muted rounded-full mx-auto overflow-hidden">
                 <div className="h-full bg-gradient-to-r from-primary to-accent animate-slide-in-right" />

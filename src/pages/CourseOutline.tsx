@@ -4,7 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { BottomNavigation } from "@/components/BottomNavigation";
 import { useNavigate } from "react-router-dom";
-import { GripVertical, Plus, Trash2, Edit2, RefreshCw, Loader2 } from "lucide-react";
+import { GripVertical, Plus, Trash2, RefreshCw, Loader2 } from "lucide-react";
+import Edit2 from './ai.png';
 
 interface OutlineItem {
   id: string;
@@ -31,7 +32,7 @@ export default function CourseOutline() {
     const timer = setTimeout(() => {
       setIsGenerated(true);
     }, 3000);
-    
+
     return () => clearTimeout(timer);
   }, []);
 
@@ -141,7 +142,7 @@ export default function CourseOutline() {
                 <Input
                   value={item.title}
                   onChange={(e) => {
-                    setOutline(outline.map(i => 
+                    setOutline(outline.map(i =>
                       i.id === item.id ? { ...i, title: e.target.value } : i
                     ));
                   }}
@@ -149,7 +150,11 @@ export default function CourseOutline() {
                 />
                 <div className="flex gap-1">
                   <Button size="sm" variant="ghost" className="h-8 w-8 p-0">
-                    <Edit2 className="h-4 w-4" />
+                    <img
+                      src={Edit2}
+                      alt="AI"
+                      className="h-4 w-4"
+                    />
                   </Button>
                   <Button
                     size="sm"

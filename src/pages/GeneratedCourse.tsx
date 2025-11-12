@@ -37,8 +37,8 @@ export default function GeneratedCourse() {
     <div className="max-w-5xl mx-auto pb-24 animate-fade-in">
       <div className="mb-8 flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold mb-2">Your Generated Course</h1>
-          <p className="text-muted-foreground">Preview and export your AI-generated course</p>
+          <h1 className="text-3xl font-bold mb-2">Your course is ready to generate</h1>
+          <p className="text-muted-foreground">This will be your course outline</p>
         </div>
         <div className="flex gap-2">
           <Button
@@ -77,17 +77,10 @@ export default function GeneratedCourse() {
             <div className="space-y-4 pl-4">
               <div className="border-l-2 border-primary pl-4">
                 <h4 className="font-medium mb-2">1.1 Course Overview</h4>
-                <p className="text-muted-foreground">
-                  Welcome to this comprehensive web development course. In this section, we'll introduce
-                  the key concepts and technologies you'll be learning throughout this journey.
-                </p>
               </div>
               <div className="border-l-2 border-border pl-4">
                 <h4 className="font-medium mb-2">1.2 Setting Up Your Environment</h4>
-                <p className="text-muted-foreground">
-                  Learn how to set up your development environment with all the necessary tools and
-                  software to start building web applications.
-                </p>
+                
               </div>
             </div>
           </div>
@@ -97,17 +90,11 @@ export default function GeneratedCourse() {
             <div className="space-y-4 pl-4">
               <div className="border-l-2 border-border pl-4">
                 <h4 className="font-medium mb-2">2.1 HTML Fundamentals</h4>
-                <p className="text-muted-foreground">
-                  Master the building blocks of the web with HTML. Learn about semantic markup,
-                  document structure, and best practices.
-                </p>
+                
               </div>
               <div className="border-l-2 border-border pl-4">
                 <h4 className="font-medium mb-2">2.2 CSS Styling</h4>
-                <p className="text-muted-foreground">
-                  Discover how to style your web pages with CSS. From basic styling to advanced
-                  layouts and animations.
-                </p>
+                
               </div>
             </div>
           </div>
@@ -117,10 +104,7 @@ export default function GeneratedCourse() {
             <div className="space-y-4 pl-4">
               <div className="border-l-2 border-border pl-4">
                 <h4 className="font-medium mb-2">3.1 JavaScript Basics</h4>
-                <p className="text-muted-foreground">
-                  Learn the fundamentals of JavaScript programming and how to add interactivity
-                  to your web pages.
-                </p>
+                
               </div>
             </div>
           </div>
